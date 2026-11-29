@@ -1,4 +1,4 @@
-# THSL Studio — Public Writing.
+# THSL Reseatch Studio — A Public Archive
 
 
 This repository will serve as a library of THSL research, case studies, publications, papers, and posts.
