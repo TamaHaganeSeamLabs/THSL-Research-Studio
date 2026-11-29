@@ -1,4 +1,4 @@
-# THSL Reseatch Studio — A Public Archive
+# THSL Research Studio — A Public Archive
 
 
 This repository will serve as a library of THSL research, case studies, publications, papers, and posts.
@@ -6,4 +6,4 @@ This repository will serve as a library of THSL research, case studies, publicat
 Research updates and paper progress reports may be logged here as well.
 
 
-*Specime artifacts such as media are kept in a separate repo.
+*Specimen artifacts such as media are kept in a separate repo.
