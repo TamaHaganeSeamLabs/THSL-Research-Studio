@@ -10,5 +10,7 @@ Research updates and paper progress reports may be logged here as well.
 
 ## Read
 
+- [TamaHagane Seam Labs](https://tamahaganeseamlabs.github.io/THSL-Research-Studio/): the lab's front page
+
 - [THSL Lexicon and Reading Guide](https://tamahaganeseamlabs.github.io/THSL-Research-Studio/lexicon.html): lab vocabulary and the Hada pronoun system
 - [On AI](https://tamahaganeseamlabs.github.io/THSL-Research-Studio/on-ai.html): interview with SD Pixie Rapp, conducted by Anthropic, October 2026 (primary source, published with her consent)
