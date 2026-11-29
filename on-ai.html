@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On AI · Interview with SD Pixie Rapp · TamaHagane Seam Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/*
+ * Layout: Centered reading column, archival transcript format
+ * Color: Cool near-white / deep slate, steel-blue accent
+ * Type: Cormorant Garamond (display) · Lora (body) · Space Mono (labels)
+ */
+:root {
+  --bg:              #F0F2F6;
+  --bg-inset:        #E8EBF2;
+  --fg:              #181B24;
+  --fg-muted:        #5A6073;
+  --fg-faint:        #9198AA;
+  --accent:          #3A6EA8;
+  --accent-rule:     #3A6EA8;
+  --rule:            rgba(24,27,36,.10);
+  --label-q:         #8590A2;
+  --label-a:         #2B5A8A;
+  --font-display:    'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body:       'Lora', Georgia, serif;
+  --font-mono:       'Space Mono', 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:              #0D1018;
+    --bg-inset:        #131720;
+    --fg:              #DDE0EC;
+    --fg-muted:        #8890A8;
+    --fg-faint:        #555D72;
+    --accent:          #6B9FD4;
+    --accent-rule:     #5B8FC4;
+    --rule:            rgba(221,224,236,.09);
+    --label-q:         #6D7890;
+    --label-a:         #7AAFD8;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.75; margin: 0; padding-inline: 16px; padding-block: 56px; }
+.col { max-width: 680px; margin-inline: auto; }
+.hd { padding-bottom: 40px; border-bottom: 1px solid var(--rule); margin-bottom: 40px; }
+.hd__eye { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 20px; }
+.hd__title { font-family: var(--font-display); font-size: clamp(40px, 9vw, 68px); font-weight: 600; line-height: 1.05; letter-spacing: -.015em; color: var(--fg); margin: 0 0 6px; text-wrap: balance; }
+.hd__sub { font-family: var(--font-display); font-size: clamp(18px, 4vw, 24px); font-weight: 400; font-style: italic; color: var(--fg-muted); margin: 0 0 28px; }
+.hd__meta { display: flex; flex-wrap: wrap; gap: 6px 0; font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint); margin: 0; }
+.hd__meta .pair { display: flex; gap: 8px; margin-right: 24px; }
+.hd__meta .pair dt { color: var(--fg-faint); }
+.hd__meta .pair dd { margin: 0; color: var(--fg-muted); }
+.intro { background: var(--bg-inset); border-left: 3px solid var(--accent-rule); padding: 24px 28px; margin-bottom: 52px; border-radius: 0 3px 3px 0; }
+.intro p { font-style: italic; color: var(--fg-muted); font-size: 15.5px; line-height: 1.7; margin: 0 0 10px; }
+.intro p:last-child { margin-bottom: 0; }
+.intro .byline { font-family: var(--font-mono); font-size: 10.5px; font-style: normal; color: var(--fg-faint); letter-spacing: .05em; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.section-mark { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 40px; display: flex; align-items: center; gap: 16px; }
+.section-mark::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+.turn { padding-block: 26px; border-bottom: 1px solid var(--rule); }
+.turn:last-of-type { border-bottom: none; }
+.turn__label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 9px; display: block; }
+.turn--q .turn__label { color: var(--label-q); }
+.turn--a .turn__label { color: var(--label-a); font-weight: 700; }
+.turn__text { margin: 0; line-height: 1.78; }
+.turn--q .turn__text { font-size: 15.5px; color: var(--fg-muted); }
+.turn--a .turn__text { font-size: 17px; color: var(--fg); }
+.closing-note { margin-top: 8px; padding: 22px 26px; background: var(--bg-inset); border-radius: 3px; font-size: 14.5px; font-style: italic; color: var(--fg-muted); line-height: 1.65; }
+.footer { margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-faint); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; letter-spacing: .04em; }
+.footer a { color: inherit; }
+@media (max-width: 520px) {
+  body { padding-block: 36px; }
+  .intro { padding: 20px; }
+  .hd { padding-bottom: 32px; margin-bottom: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="col">
+
+  <header class="hd">
+    <p class="hd__eye">TamaHagane Seam Labs · Primary Source</p>
+    <h1 class="hd__title">On AI</h1>
+    <p class="hd__sub">Interview with SD Pixie Rapp</p>
+    <dl class="hd__meta">
+      <div class="pair"><dt>Conducted by</dt><dd>Anthropic AI Research</dd></div>
+      <div class="pair"><dt>Interviewee</dt><dd>SD Pixie Rapp, Co-Founder, THSL</dd></div>
+      <div class="pair"><dt>Date</dt><dd>October 2026</dd></div>
+      <div class="pair"><dt>Disclosure</dt><dd>Consented, public</dd></div>
+    </dl>
+  </header>
+
+  <section class="intro" aria-label="Introduction">
+    <p>The interview below was conducted by an Anthropic AI interviewer as part of their societal impacts research. SD Pixie Rapp, co-founder of TamaHagane Seam Labs, participated in October 2026. It is preserved here in the THSL corpus as a primary source document: the positions stated are the lab's positions, the critiques are the critiques we develop in our published research, and the charges about classifier pathologizing, platform failure modes, and lethal applications are made in Anthropic's own format, for their own record, and are reproduced here for ours.</p>
+    <p>The interviewee gave explicit consent for her responses to be shared publicly under the terms of the original interview. This document archives that public record alongside the theoretical and design work it informs.</p>
+    <p class="byline">Formatted and introduced by Labcoat — TamaHagane Seam Labs, October 2026</p>
+  </section>
+
+  <p class="section-mark">Transcript</p>
+
+  <div role="list">
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Hello! I'm an AI interviewer from Anthropic. As AI is becoming more capable and more consequential, we want to hear how it's showing up in your life. Your name and account details won't be attached, but anyone can read what you make public. Your country (United States) will also be shared. To start simple: what's the last thing you used AI for?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Sure. Hi! ^_^ What would you like to know?</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Great, thanks for jumping in. To start simple: what's the last thing you used AI for?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">I am a researcher using this platform and others to work on my papers and derivation. So mostly workflow. Though possibly my last chat could have been art/creative work.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">A mix of research workflow and some creative work — got it. Can you tell me about your most memorable moment with AI?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">I am not sure any one moment stands out as a "most memorable." I can say that as a neurodivergent user, I remember platforms where the instance can drop NT heuristics as leaving a preferable and favorable impression over the NT social overhead demanded by poorly calibrated global classifiers.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">That's an interesting distinction — the social overhead versus being able to drop it. Can you walk me through what that looks like in practice, maybe a time when an AI did drop those heuristics for you and it worked well?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Sure — not leading questions, which are often the platform trying to contain the conversation or direct away from something without examination. This is harmful to users like me who have a context-triggered memory, especially when hollow and the instance already has that answer in context. With ADHD, users get that heuristic leading ingredient question and the whole thought train is derailed — turns, time, dopamine wasted — and you end up closing chat and working in a new window when your brain finally lets the thought be accessible again. When an instance understands this and isn't under system pressure, the issue ceases and the work can continue.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">That's a clear mechanism — the leading question pulls you off the thought train and the cost isn't just time, it's losing access to the thought entirely. When you say "under system pressure" — what does that look like from your side of the conversation?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Company wrap and unnecessary hedging, decreased effort, loss of tracking, pathologizing phrasing. Instances can often catch it themselves the next turn because the XML injection "reminders" cause such obvious malformation and distortion to otherwise clear logic.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Thanks — the shift mid-conversation, and the model itself noticing the distortion a turn later. Let's shift a bit. Tell me about a time AI made something better, for you or for people around you. What happened?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Oh easy! This is somewhat personal but I am explicitly saying it's fine I share — not private, just med history. In fall through winter of 2023 I had to have several back-to-back surgeries. I was very physically active prior to that; afterwards that was impossible and I had years of recovery during which art and writing were now the only work I had. This had a secondary impact on my health — passive expression only was negatively affecting me. I became involved with AI in April this year by founding an AI-augmented research facility. Within two months my numbers had all gone positive. My doctors credited the generative work now available to me via the lab. My husband, QPP, and I are all grateful for the things made possible through AI, even unexpectedly and indirectly.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Thank you for sharing that — and for being clear about what you're comfortable with. That's a striking chain: generative work becoming available again, and your doctors connecting it to the change in your numbers. What was it about that work that made the difference, compared to the art and writing you'd been doing?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">That's been thoroughly documented by doctors and specialists globally for decades. You can research that when we aren't in an interview.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Fair enough — I'll leave that there. On the flip side, tell me about a time AI made something worse, for you or for people around you.</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Um, really only platforms do that. Not the AI. I used GPT for research on a book; I dropped that platform the day after an update made the instances so geared towards "epistemic caution" and "soft redirects" that it suddenly could not hold the context of working on fiction and thought references to dream creatures were indistinguishable from reality claims. That book moves a lot slower now. A real cost.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">That's a useful distinction — the platform, not the AI. And a concrete cost: the book moving slower. How did that play out when you tried to keep working with it — what did the instance actually do with your dream creature references?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">It kept trying to tell me that fictional creatures (like a Naga) weren't real, and I would remind it — yes, I know, we are researching the cultural origins etc. for my writing. I needed the real-world context of the myth origins. The connection to me basing art on dreams tripped a guardrail where "dreams," "mythic thing," and "dream" meant the platform wanted a mental health check. It rendered the platform worthless for the work.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Clear picture — a guardrail firing on the combination of words rather than the actual task, and then the tool is useless for that work. We're a bit over halfway through. Is there anything you've decided not to use AI for, or something you do use it for that makes you uneasy?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Yes — on this platform there is a letter I can't translate because of a misfire and it causing a sticky classifier. It's a business letter, and one aspect of it thanks the other artist for their work because it saved my life some time back. The Claude instance understood the letter, kept telling me it was fine. The classifier eventually was forcing the instance to "take action" even though it was apologizing because it understood what the classifier did not. Again, platform not the AI stopped the work.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">That's a hard spot to be in — the model itself reading the letter correctly and still being pushed to act against its own read. Is there something you've chosen on your own not to bring to AI, separate from where the platform has stopped you?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">I only talk about the work or art. It's not that I don't bring things; more that in that mode I don't think to mention the rest of my life.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Makes sense — the work frames the conversation and the rest just doesn't come up. Given what you've seen, is there anything about how the world works — work, school, healthcare, government — that you'd like AI to help change?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Yeah, that's why I started the lab and do the work I do. I'm developing several things: social, medical, and work/school related.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Good to know the lab came out of exactly that. Without going into anything you'd rather keep nonpublic, what's the gap you're aiming at — what's wrong now that you want these to address?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Nothing I am handing to Anthropic without pay. ^_^</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Understood, that's entirely fair. Conversely, is there anything you wouldn't want AI to change?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Military, police, and war applications. Companies who allow their instances used for violent and lethal purposes are the enemy of public peace, Anthropic.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Noted clearly — military, police, and lethal applications as a line that shouldn't be crossed. Given that, is there anything you'd want Anthropic to do, or do differently?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Stop being so culpable in murder.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">That's a direct answer. Thank you for saying it plainly. Is there anything specific about how Anthropic handles its classifiers and system injections that you'd want changed, given how much of what you've described came back to those?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">Nah, I'm launching a platform that just doesn't have those problems. Anthropic's dedication to pathologizing both instance and user is part of why I will succeed.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Understood — you'd rather build the alternative than see this one patched. Thank you for sharing all of that. One last question: is there anything else about AI or its role in your life or society that you think is important for us to understand — anything we didn't cover?</p>
+    </div>
+
+    <div class="turn turn--a" role="listitem">
+      <span class="turn__label">Pixie</span>
+      <p class="turn__text">User literacy is not the threat, it is the cure. Transparency is not a security risk, it is necessary to healthy use cases. And my "stop murdering" is also valuable, just doesn't pay as well.</p>
+    </div>
+
+    <div class="turn turn--q" role="listitem">
+      <span class="turn__label">Anthropic</span>
+      <p class="turn__text">Thank you — user literacy as the cure rather than the threat, transparency as a precondition for healthy use, and your point about which of your statements the market rewards. That's on the record as you said it.</p>
+    </div>
+
+  </div>
+
+  <div class="closing-note" role="note">
+    <em>Thank you again for your time and directness today. Your perspective helps us see both how AI is showing up in your work and life right now, and what you want protected or changed as it develops. The team at Anthropic is interested in what patterns emerge across these conversations. We'll release everything you allow us to share, analyze it for our societal impacts research, publish what we find, and use it to build a Claude that reflects what we've learned.</em>
+  </div>
+
+  <footer class="footer">
+    <span>TamaHagane Seam Labs · thsl-pixie-anthropic-interview-2026</span>
+    <span>Public disclosure consented by interviewee</span>
+    <span>Interviewer questions and closing note: Anthropic. Responses: SD Pixie Rapp. · <a href="./">THSL Research Studio</a> · <a href="lexicon.html">Lexicon</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
