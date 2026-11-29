@@ -1,6 +1,9 @@
 # THSL Studio — Public Writing.
 
 
-This repository will serve as a libraryof a THSL publications, papers, and posts.
+This repository will serve as a library of THSL research, case studies, publications, papers, and posts.
 
 Research updates and paper progress reports may be logged here as well.
+
+
+*Specime artifacts such as media are kept in a separate repo.
