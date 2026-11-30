@@ -77,8 +77,16 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-body); f
   .hd { padding-bottom: 32px; margin-bottom: 32px; }
 }
 </style>
+<style>
+html { padding-top: 17px; }
+.thsl-band { position: absolute; top: 0; left: 0; width: 100%; height: 14px; background: #3d1580; border-bottom: 3px solid #c64fd8; z-index: 5; }
+.thsl-band canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+</style>
 </head>
 <body>
+<div class="thsl-band" aria-hidden="true"><canvas></canvas></div>
+<script src="assets/hada.js"></script>
+<script>THSL_hada(document.querySelector('.thsl-band canvas'));</script>
 <div class="col">
 
   <header class="hd">

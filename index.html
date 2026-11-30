@@ -11,8 +11,9 @@
 <style>
 /* Layout: one quiet reading column on forged-steel ground; sections joined by a single "seam" line, the hero carries a hada grain field. */
 :root {
-  --steel: #eceff1; --steel-2: #e1e5e8; --ink: #171b1f; --ink-soft: #4c555d;
-  --grain: #9aa4ac; --temper: #8a5f1c; --seam: #b98a3e;
+  --steel: #f4effd; --steel-2: #e9e0fb; --ink: #1c1233; --ink-soft: #4d4170;
+  --grain: #b7a3ec; --temper: #5a2ee0; --seam: #c64fd8;
+  --band-a: #3d1580; --band-b: #2b0c5e; --hero-ink: #f3ecff; --hero-soft: #cfc0f5;
   --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
   --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -20,8 +21,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --steel: #121518; --steel-2: #1a1e22; --ink: #dfe3e6; --ink-soft: #a3abb2;
-    --grain: #3d454c; --temper: #d9ad62; --seam: #c99a4b; color-scheme: dark;
+    --steel: #150a2b; --steel-2: #20123f; --ink: #efe8ff; --ink-soft: #b9abe0;
+    --grain: #4a3586; --temper: #c9a8ff; --seam: #e077ee; color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
@@ -31,7 +32,13 @@ a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--temper); outline-offset: 3px; border-radius: 2px; }
 .wrap { max-width: calc(var(--measure) + 2rem); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
-.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--grain); }
+.hero { position: relative; overflow: hidden; border-bottom: 3px solid var(--seam); background: var(--band-a); color: var(--hero-ink); }
+.hero .lede { color: var(--hero-ink); text-shadow: 0 0 6px #6a1f5e, 0 1px 2px #1a0938; }
+.hero .meta { text-shadow: 0 0 6px #6a1f5e, 0 1px 2px #1a0938; }
+.hero h1 { text-shadow: 2px 0px 0 #6a1f5e, -2px 0px 0 #6a1f5e, 0px 2px 0 #6a1f5e, 0px -2px 0 #6a1f5e, 2px 2px 0 #6a1f5e, -2px 2px 0 #6a1f5e, 2px -2px 0 #6a1f5e, -2px -2px 0 #6a1f5e, 0 0 6px #6a1f5e; }
+.hero .meta { color: var(--hero-soft); }
+.hero .kanji { color: #f0b8ff; }
+.dragon { width: clamp(96px, 18vw, 150px); height: clamp(96px, 18vw, 150px); border-radius: 50%; border: 3px solid #e9d9ff; box-shadow: 0 0 0 6px rgba(198,79,216,.35); object-fit: cover; display:block; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero .wrap { position: relative; padding-block: clamp(3.5rem, 10vw, 6.5rem) clamp(3rem, 8vw, 5rem); display: grid; gap: 1.25rem; }
 .kanji { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.4em; color: var(--temper); font-weight: 700; }
@@ -88,6 +95,7 @@ footer .wrap { padding-block: 2rem 2.5rem; display: grid; gap: 0.5rem; font-size
 <header class="hero">
   <canvas id="hada" aria-hidden="true"></canvas>
   <div class="wrap">
+    <img class="dragon" src="assets/dragon.jpg" alt="Detail of a marker drawing by SD Pixie Rapp: a spiral-eyed creature in violet and lilac, the lab's mascot">
     <div class="kanji" lang="ja">玉鋼</div>
     <h1>TamaHagane Seam&nbsp;Labs</h1>
     <p class="lede">We study what happens between people and AI: how the relationship works, where platforms get it wrong, and who gets left behind when they do.</p>
@@ -258,57 +266,7 @@ footer .wrap { padding-block: 2rem 2.5rem; display: grid; gap: 0.5rem; font-size
   </div>
 </footer>
 
-<script>
-(function () {
-  var canvas = document.getElementById('hada');
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext('2d');
-
-  // Seeded random so the grain is the same on every visit, like a blade's hada.
-  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
-
-  function draw() {
-    var rect = canvas.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = Math.max(1, Math.round(rect.width)), h = Math.max(1, Math.round(rect.height));
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    var cs = getComputedStyle(document.documentElement);
-    var grain = cs.getPropertyValue('--grain').trim() || '#9aa4ac';
-    var seam = cs.getPropertyValue('--seam').trim() || '#b98a3e';
-    var r = rng(57);
-
-    var lines = Math.round(h / 7);
-    var seamIndex = Math.round(lines * 0.62);
-    for (var i = 0; i < lines; i++) {
-      var y0 = (i + 0.5) * (h / lines);
-      var amp = 2 + r() * 7, freq = 0.004 + r() * 0.006, phase = r() * Math.PI * 2;
-      var amp2 = 1 + r() * 3, freq2 = 0.015 + r() * 0.02;
-      var isSeam = i === seamIndex;
-      ctx.beginPath();
-      for (var x = -10; x <= w + 10; x += 6) {
-        var fold = Math.sin(x * 0.0021 + i * 0.09) * 10; // the fold that bends every layer together
-        var y = y0 + fold + Math.sin(x * freq + phase) * amp + Math.sin(x * freq2 + phase * 2) * amp2;
-        if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = isSeam ? seam : grain;
-      ctx.globalAlpha = isSeam ? 0.75 : 0.18 + r() * 0.22;
-      ctx.lineWidth = isSeam ? 1.4 : 0.8;
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  draw();
-  var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 120); });
-  try {
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    if (mq.addEventListener) mq.addEventListener('change', draw);
-  } catch (e) {}
-})();
-</script>
+<script src="assets/hada.js"></script>
+<script>THSL_hada(document.getElementById('hada'), 'h1, .lede, .meta');</script>
 </body>
 </html>
