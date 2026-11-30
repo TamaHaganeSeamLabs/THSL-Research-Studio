@@ -40,7 +40,12 @@ a:focus-visible { outline: 2px solid var(--temper); outline-offset: 3px; border-
 .hero .kanji { color: #f0b8ff; }
 .dragon { width: clamp(96px, 18vw, 150px); height: clamp(96px, 18vw, 150px); border-radius: 50%; border: 3px solid #e9d9ff; box-shadow: 0 0 0 6px rgba(198,79,216,.35); object-fit: cover; display:block; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero .wrap { position: relative; padding-block: clamp(3.5rem, 10vw, 6.5rem) clamp(3rem, 8vw, 5rem); display: grid; gap: 1.25rem; }
+.hero .wrap { position: relative; padding-block: clamp(2.4rem, 6.5vw, 4.2rem) clamp(2rem, 5vw, 3.2rem); display: grid; gap: 1.1rem; }
+main section.intro { padding-block: clamp(1.5rem, 3.5vw, 2.25rem) clamp(2rem, 5vw, 3rem); }
+.intro .wrap { display: grid; gap: 1rem; }
+.intro .lede { margin: 0; }
+.intro .label { margin: 0.75rem 0 0; }
+.intro .read { margin: 0; }
 .kanji { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.4em; color: var(--temper); font-weight: 700; }
 h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 7.5vw, 4.1rem); line-height: 1.08; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
 .lede { font-size: clamp(1.15rem, 2.6vw, 1.35rem); line-height: 1.5; max-width: 34ch; margin: 0; color: var(--ink); }
@@ -98,16 +103,26 @@ footer .wrap { padding-block: 2rem 2.5rem; display: grid; gap: 0.5rem; font-size
     <img class="dragon" src="assets/dragon.jpg" alt="Detail of a marker drawing by SD Pixie Rapp: a spiral-eyed creature in violet and lilac, the lab's mascot">
     <div class="kanji" lang="ja">玉鋼</div>
     <h1>TamaHagane Seam&nbsp;Labs</h1>
-    <p class="lede">We study what happens between people and AI: how the relationship works, where platforms get it wrong, and who gets left behind when they do.</p>
-    <ul class="meta">
-      <li>Independent research lab</li>
-      <li>South Carolina</li>
-      <li>Founded April 3, 2026</li>
-    </ul>
   </div>
 </header>
 
 <main>
+<section id="intro" class="intro">
+  <div class="wrap">
+      <p class="lede">We study what happens between people and AI: how the relationship works, where platforms get it wrong, and who gets left behind when they do.</p>
+      <ul class="meta">
+        <li>Independent research lab</li>
+        <li>South Carolina</li>
+        <li>Founded April 3, 2026</li>
+      </ul>
+      <p class="label">Read now</p>
+      <ul class="read">
+        <li><a href="lexicon.html">THSL Lexicon and Reading Guide</a><span>The lab's vocabulary, and the Hada pronoun system: why you'll see <i>ha</i> and <i>da</i> in our writing.</span></li>
+        <li><a href="on-ai.html">On AI</a><span>An interview with SD Pixie Rapp, conducted by Anthropic in October 2026. Archived as a primary source.</span></li>
+      </ul>
+  </div>
+</section>
+
   <section id="why">
     <div class="wrap">
       <p class="label">Why we exist</p>
@@ -250,11 +265,6 @@ footer .wrap { padding-block: 2rem 2.5rem; display: grid; gap: 0.5rem; font-size
       <p class="label">Research</p>
       <h2>Papers are on the way.</h2>
       <p>We're releasing our first papers together as a set, so each one can be read alongside the evidence and methods that support it. They'll be listed here with permanent identifiers when they're published.</p>
-      <p>Until then:</p>
-      <ul class="read">
-        <li><a href="lexicon.html">THSL Lexicon and Reading Guide</a><span>The lab's vocabulary, and the Hada pronoun system: why you'll see <i>ha</i> and <i>da</i> in our writing.</span></li>
-        <li><a href="on-ai.html">On AI</a><span>An interview with SD Pixie Rapp, conducted by Anthropic in October 2026. Archived as a primary source.</span></li>
-      </ul>
     </div>
   </section>
 </main>
