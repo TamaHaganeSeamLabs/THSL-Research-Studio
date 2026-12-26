@@ -39,7 +39,7 @@ a:focus-visible { outline: 2px solid var(--temper); outline-offset: 3px; border-
 .hero .meta { color: var(--hero-soft); }
 .hero .kanji { color: #f0b8ff; }
 .dragon { width: clamp(96px, 18vw, 150px); height: clamp(96px, 18vw, 150px); border-radius: 50%; border: 3px solid #e9d9ff; box-shadow: 0 0 0 6px rgba(198,79,216,.35); object-fit: cover; display:block; }
-.hero { background: linear-gradient(90deg, #1a0938d9 0%, #1a093899 50%, #1a093800 90%), url(assets/grain.png) center / auto max(100%, 420px); image-rendering: pixelated; }
+.hero { background: linear-gradient(90deg, #1a0938d9 0%, #1a093899 50%, #1a093800 90%), url(assets/grain.png) 78% 50% / cover; image-rendering: pixelated; }
 .hero .wrap > * { image-rendering: auto; }
 .hero .wrap { position: relative; padding-block: clamp(2.4rem, 6.5vw, 4.2rem) clamp(2rem, 5vw, 3.2rem); display: grid; gap: 1.1rem; }
 main section.intro { padding-block: clamp(1.5rem, 3.5vw, 2.25rem) clamp(2rem, 5vw, 3rem); }
@@ -91,8 +91,11 @@ ol.questions li::marker { font-family: var(--font-mono); color: var(--temper); f
 .work dd { margin: 0; }
 .founder h3 { margin: 0; }
 
-footer { border-top: 1px solid var(--grain); }
-footer .wrap { padding-block: 2rem 2.5rem; display: grid; gap: 0.5rem; font-size: 0.92rem; color: var(--ink-soft); }
+footer { border-top: 3px solid var(--seam); }
+footer::before { content: ""; display: block; height: clamp(56px, 12vw, 120px); background: url(assets/strip.jpg) center / cover; }
+footer .wrap { padding-block: 2rem 2.5rem; display: grid; gap: 0.5rem; color: var(--ink-soft); }
+footer .wrap span { font-size: 0.92rem; }
+footer .wrap .mono { font-size: 0.8rem; }
 .mono { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; }
 
 @media (max-width: 420px) {
